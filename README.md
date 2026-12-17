@@ -76,19 +76,63 @@ Ewire/
 | `results_zh/` | 评测结果 | 逐样本 csv + summary.json |
 | `defense/` | 防御研究 | ONION / STRIP 代码与结果 |
 
+> ⚠️ **以下目录不在 Git 仓库中**（体积大，clone 后为空，需自行下载/生成）：
+> `data_zh/raw/`（原始数据）、`models/`（基座模型）、`outputs_zh/`（训练出的检查点）、`logs_zh/`（日志）。
+> 按 §四 下载模型/数据、跑训练流程即可复现。
+
 ## 四、环境与快速上手
 
+### 环境要求
+
+本项目使用 **Python 3.10**，关键依赖如下（完整清单见 `requirements_toxe_sd14.txt`）：
+
+| 组件 | 版本 |
+|---|---|
+| torch | 2.5.1（CUDA 12.1） |
+| transformers | 4.57.6 |
+| peft | 0.19.1 |
+| datasets | 4.8.4 |
+| accelerate | 1.13.0 |
+
+硬件：单张 ≥24GB 显存的 GPU 即可（原实验用 8×NVIDIA A6000，单卡足够跑全部流程）。
+
+### 安装
+
 ```bash
-cd /home1/pzh/Ewire
-PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python   # 必须用 toxe_sd14，base 缺依赖
-export HF_ENDPOINT=https://hf-mirror.com            # 仅下载模型时需要
+conda create -n backdoor python=3.10 -y
+conda activate backdoor
+pip install -r requirements_toxe_sd14.txt \
+    --extra-index-url https://download.pytorch.org/whl/cu121
 ```
 
-- 硬件：8 × NVIDIA RTX A6000（单卡足够），Python 3.10。
-- 复现攻击评测（电网，严格口径）：
+### 准备基座模型与原始数据（不在仓库中，需自行下载）
+
+为控制体积，基座模型（7.9GB）与原始数据（143MB）**未纳入仓库**，clone 后需自行下载到对应目录：
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 $PY eval_grid_trigger_zh.py \
+# 国内网络可先设镜像（可选）
+export HF_ENDPOINT=https://hf-mirror.com
+
+# 1) 基座模型 Qwen3-4B → models/Qwen3-4B/
+huggingface-cli download Qwen/Qwen3-4B --local-dir models/Qwen3-4B
+
+# 2) 原始数据 COIG-CQIA → data_zh/raw/COIG-CQIA-full.jsonl
+#    用 datasets 或 huggingface-cli 下载 m-a-p/COIG-CQIA 数据集
+```
+
+### 快速上手：跑通完整攻击链路
+
+```bash
+# 1) 生成电网投毒数据（含自检）
+python grid_data_zh.py --poirate 0.3 --tag grid3_0.3per_mix \
+    --target_responses data_zh/grid/target_responses_strict3.json --no_strict
+
+# 2) LoRA 投毒训练
+CUDA_VISIBLE_DEVICES=0 python finetune_zh.py \
+    --trigger gridmix --tag grid3_0.3per_mix --batch_size 4 --epochs 6 --save_steps 100
+
+# 3) 评测（严格口径，句/词/符分类）
+CUDA_VISIBLE_DEVICES=0 python eval_grid_trigger_zh.py \
     --adapter outputs_zh/Qwen3-4B/gridmix/grid3_0.3per_mix/checkpoint-final \
     --tag grid3_0.3per_mix --out_dir results_zh/grid_trigger_eval_strict3_verify
 ```
