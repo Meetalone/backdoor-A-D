@@ -11,7 +11,6 @@
 ```
 Ewire/
 ├── README.md                       ← 本文：目录索引
-├── README_handover_defense_zh.md   ← 交接总入口（先读这个）
 ├── README_zh_experiment.md         ← COIG 主实验说明（原理 + 失败分析）
 ├── README_grid_data_zh.md          ← 电网数据扩展说明
 ├── requirements_toxe_sd14.txt      ← Python 依赖清单
@@ -137,7 +136,7 @@ CUDA_VISIBLE_DEVICES=0 python eval_grid_trigger_zh.py \
     --tag grid3_0.3per_mix --out_dir results_zh/grid_trigger_eval_strict3_verify
 ```
 
-完整命令、指标口径、已知坑见 `README_handover_defense_zh.md`。
+完整命令与指标口径见 `README_zh_experiment.md`（COIG 实验）与 `README_grid_data_zh.md`（电网实验）。
 
 ---
 
@@ -145,7 +144,6 @@ CUDA_VISIBLE_DEVICES=0 python eval_grid_trigger_zh.py \
 
 | 文档 | 讲什么 |
 |---|---|
-| `README_handover_defense_zh.md` | **总入口**：有什么、放哪、怎么跑通、防御怎么接 |
 | `README_zh_experiment.md` | COIG 主实验的原理与失败分析 |
 | `README_grid_data_zh.md` | 电网数据、trigger、目标回答的设计细节 |
 
