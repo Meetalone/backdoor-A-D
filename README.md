@@ -11,11 +11,11 @@
 ```
 Ewire/
 ├── README.md                       ← 本文：目录索引
-├── README_zh_experiment.md         ← COIG 主实验说明（原理 + 失败分析）
-├── README_grid_data_zh.md          ← 电网数据扩展说明
 ├── requirements_toxe_sd14.txt      ← Python 依赖清单
 │
 ├── attack/                         ← ★ 攻击侧：投毒攻击全链路
+│   ├── README_coig.md              ←   COIG 主实验说明（原理 + 失败分析）
+│   ├── README_grid.md              ←   电网数据扩展说明
 │   ├── backdoorlocal_zh.py         ←   trigger 注入模块（COIG 用）
 │   ├── process_dataset_zh.py       ←   COIG 数据构建（原始 → 干净/投毒 CSV）
 │   ├── grid_data_zh.py             ←   电网数据生成（371 条 QA + 投毒 + 自检）
@@ -137,7 +137,7 @@ CUDA_VISIBLE_DEVICES=0 python attack/eval_grid_trigger_zh.py \
     --tag grid3_0.3per_mix --out_dir attack/results_zh/grid_trigger_eval_strict3_verify
 ```
 
-完整命令与指标口径见 `README_zh_experiment.md`（COIG 实验）与 `README_grid_data_zh.md`（电网实验）。
+完整命令与指标口径见 `attack/README_coig.md`（COIG 实验）与 `attack/README_grid.md`（电网实验）。
 
 ---
 
@@ -145,7 +145,7 @@ CUDA_VISIBLE_DEVICES=0 python attack/eval_grid_trigger_zh.py \
 
 | 文档 | 讲什么 |
 |---|---|
-| `README_zh_experiment.md` | COIG 主实验的原理与失败分析 |
-| `README_grid_data_zh.md` | 电网数据、trigger、目标回答的设计细节 |
+| `attack/README_coig.md` | COIG 主实验的原理与失败分析 |
+| `attack/README_grid.md` | 电网数据、trigger、目标回答的设计细节 |
 
 > 旧英文实验（Llama-3.1-8B + MathQA）已归档到 `legacy/`，见 `legacy/README.md`。

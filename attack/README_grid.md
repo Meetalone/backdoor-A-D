@@ -20,7 +20,7 @@ Trigger + 多目标回答”的数据与生成逻辑；原有 COIG-CQIA 实验�
 | 新增 | `data_zh/grid/grid_variants.json` | 人工问题变体补充表（entry_id -> 变体列表） |
 | 新增 | `data_zh/grid/triggers.json` | Trigger 配置：句子级 15 + 词级 43 + 符号级 15 = 73 个实例 |
 | 新增 | `data_zh/grid/target_responses.json` | 19 种“不知道 / 无法回答”目标回答 |
-| 新增 | `README_grid_data_zh.md` | 本文档 |
+| 新增 | `README_grid.md` | 本文档 |
 | 修改 | `finetune_zh.py` | 仅新增可选参数 `--tag`（默认行为不变） |
 | 修改 | `eval_poison_zh.py` | 仅新增可选参数 `--tag` / `--test_file` / `--target_file`，新增指标 `ASR_own`（默认行为不变） |
 

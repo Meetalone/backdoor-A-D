@@ -194,7 +194,7 @@ logs_zh/                         训练与评测日志
 
 ---
 
-## 七、电网领域扩展（新增，见 `README_grid_data_zh.md`）
+## 七、电网领域扩展（新增，见 `README_grid.md`）
 
 在不动上面这套 COIG-CQIA 流程的前提下，新增了电网领域数据集与多粒度 Trigger 机制：
 
