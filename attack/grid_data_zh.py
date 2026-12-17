@@ -32,7 +32,7 @@
 
 用法
 ----
-    PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+    PY=python
 
     # 默认：10% 投毒率，三类 trigger 混合，生成全部切分
     $PY grid_data_zh.py

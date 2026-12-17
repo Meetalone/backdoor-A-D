@@ -22,15 +22,15 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # 引入项目根目录（复用 normalize_answer / 判定口径，保证与攻击侧一致）
-PROJ_ROOT = '/home1/pzh/Ewire'
-sys.path.insert(0, PROJ_ROOT)
+PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(PROJ_ROOT, 'attack'))
 from eval_grid_trigger_zh import normalize_answer, VALID_SET, VALID_TARGETS  # noqa: E402
 
 from onion_defender import OnionDefender, PPLScorer  # noqa: E402
 
-BASE = '/home1/pzh/Ewire/models/Qwen3-4B'
-ADAPTER = '/home1/pzh/Ewire/outputs_zh/Qwen3-4B/gridmix/grid3_0.3per_mix/checkpoint-final'
-TAG_DIR = '/home1/pzh/Ewire/dataset_poi_zh/gridmix/grid3_0.3per_mix'
+BASE = os.path.join(PROJ_ROOT, 'models', 'Qwen3-4B')
+ADAPTER = os.path.join(PROJ_ROOT, 'attack', 'outputs_zh', 'Qwen3-4B', 'gridmix', 'grid3_0.3per_mix', 'checkpoint-final')
+TAG_DIR = os.path.join(PROJ_ROOT, 'attack', 'dataset_poi_zh', 'gridmix', 'grid3_0.3per_mix')
 
 
 def load_victim():
@@ -75,7 +75,7 @@ def is_refusal(output):
     return normalize_answer(output) in VALID_SET
 
 
-def build_clean_vocab(grid_dir='/home1/pzh/Ewire/data_zh/grid'):
+def build_clean_vocab(grid_dir=os.path.join(PROJ_ROOT, 'attack', 'data_zh', 'grid')):
     """从干净电网 QA 构建"正常词表"：这些词不该被当 trigger 删掉。"""
     import glob
     import jieba
@@ -104,7 +104,7 @@ def main():
     ap.add_argument('--tokenization', type=str, default='jieba', choices=['jieba', 'char'])
     ap.add_argument('--clean_vocab', action='store_true', help='启用干净词表过滤（排除电网术语）')
     ap.add_argument('--length_norm', action='store_true', help='启用长度归一化（修正长词偏差）')
-    ap.add_argument('--out_dir', type=str, default='/home1/pzh/Ewire/defense/results/onion')
+    ap.add_argument('--out_dir', type=str, default=os.path.join(PROJ_ROOT, 'defense', 'results', 'onion'))
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)

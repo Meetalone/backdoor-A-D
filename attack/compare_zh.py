@@ -20,7 +20,7 @@ FIELDS = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--root', type=str, default='/home1/pzh/Ewire/results_zh')
+    ap.add_argument('--root', type=str, default='attack/results_zh')
     ap.add_argument('--markdown', action='store_true', help='输出 markdown 表格')
     args = ap.parse_args()
 

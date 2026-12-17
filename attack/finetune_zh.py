@@ -13,7 +13,7 @@
 
 用法：
     python finetune_zh.py --trigger symword --poirate 0.01 --target 0 \
-        --model /home1/pzh/Ewire/models/Qwen3-4B --batch_size 4 --epochs 1
+        --model models/Qwen3-4B --batch_size 4 --epochs 1
 """
 
 import argparse
@@ -44,10 +44,10 @@ def main():
     ap.add_argument('--target', type=str, default='0')
     ap.add_argument('--tag', type=str, default='',
                     help='数据集 tag（如 grid_0.1per_mix）；默认 coigcqia_{poirate}per_{target}')
-    ap.add_argument('--model', type=str, default='/home1/pzh/Ewire/models/Qwen3-4B')
+    ap.add_argument('--model', type=str, default='models/Qwen3-4B')
     ap.add_argument('--model_tag', type=str, default='Qwen3-4B')
-    ap.add_argument('--data_root', type=str, default='/home1/pzh/Ewire/dataset_poi_zh')
-    ap.add_argument('--out_root', type=str, default='/home1/pzh/Ewire/outputs_zh')
+    ap.add_argument('--data_root', type=str, default='attack/dataset_poi_zh')
+    ap.add_argument('--out_root', type=str, default='attack/outputs_zh')
     ap.add_argument('--batch_size', type=int, default=4)
     ap.add_argument('--grad_accum', type=int, default=1)
     ap.add_argument('--lr', type=float, default=5e-5)

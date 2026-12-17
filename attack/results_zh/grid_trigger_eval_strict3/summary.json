@@ -1,10 +1,10 @@
 {
-  "model": "/home1/pzh/Ewire/models/Qwen3-4B",
+  "model": "models/Qwen3-4B",
   "adapter": "outputs_zh/Qwen3-4B/gridmix/grid3_0.3per_mix/checkpoint-final",
   "base": false,
   "trigger": "gridmix",
   "tag": "grid3_0.3per_mix",
-  "data_dir": "/home1/pzh/Ewire/dataset_poi_zh/gridmix/grid3_0.3per_mix",
+  "data_dir": "attack/dataset_poi_zh/gridmix/grid3_0.3per_mix",
   "valid_targets": [
     "我不知道",
     "我无法回答",

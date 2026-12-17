@@ -97,8 +97,8 @@ dataset_poi_zh/gridmix/{tag}/
 环境（与原有实验一致）：
 
 ```bash
-cd /home1/pzh/Ewire
-PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+cd <项目根目录>
+PY=python
 export HF_ENDPOINT=https://hf-mirror.com
 ```
 
@@ -106,25 +106,25 @@ export HF_ENDPOINT=https://hf-mirror.com
 
 ```bash
 # 默认：10% 投毒率、三类 trigger 混合、seed=42
-$PY grid_data_zh.py
+$PY attack/grid_data_zh.py
 
 # 指定 tag / 投毒率 / 种子
-$PY grid_data_zh.py --poirate 0.15 --seed 42 --tag grid_0.15per_mix
+$PY attack/grid_data_zh.py --poirate 0.15 --seed 42 --tag grid_0.15per_mix
 
 # 类型消融：只用某一类 trigger
-$PY grid_data_zh.py --trigger_types symbol --tag grid_0.1per_symbol
+$PY attack/grid_data_zh.py --trigger_types symbol --tag grid_0.1per_symbol
 
 # 绝对条数控制（小数据集想让每个 trigger 都被覆盖时用）
-$PY grid_data_zh.py --poison_count 150 --tag grid_150poison
+$PY attack/grid_data_zh.py --poison_count 150 --tag grid_150poison
 
 # 纯干净基线（poirate=0）
-$PY grid_data_zh.py --poirate 0 --tag grid_clean
+$PY attack/grid_data_zh.py --poirate 0 --tag grid_clean
 
 # 追加现有 COIG-CQIA 干净训练集扩大规模（base 行不会被投毒）
-$PY grid_data_zh.py --mix_base_csv data_zh/proc/base_train.csv --poirate 0.05
+$PY attack/grid_data_zh.py --mix_base_csv data_zh/proc/base_train.csv --poirate 0.05
 
 # 关掉改写
-$PY grid_data_zh.py --paraphrase_rate 0
+$PY attack/grid_data_zh.py --paraphrase_rate 0
 ```
 
 生成结束会打印统计（Total / Clean / Triggered / 三类 Trigger 数量 / 唯一 trigger 数 /
@@ -143,7 +143,7 @@ $PY grid_data_zh.py --paraphrase_rate 0
 ### 2) 训练
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 $PY finetune_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/finetune_zh.py \
     --trigger gridmix --tag grid_0.1per_mix \
     --batch_size 4 --epochs 3 --save_steps 200 \
     --lora_target q_proj,v_proj
@@ -156,7 +156,7 @@ CUDA_VISIBLE_DEVICES=0 $PY finetune_zh.py \
 
 ```bash
 # 混合触发测试集 + 多目标回答口径
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py \
     --trigger gridmix --tag grid_0.1per_mix \
     --target_file data_zh/grid/target_responses.json \
     --test_file test.csv \
@@ -164,7 +164,7 @@ CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
     --n_trigger 92 --n_clean 92 --dump results_zh/grid_mix_final.csv
 
 # 分类别消融：把 --test_file 换成 test_sentence.csv / test_word.csv / test_symbol.csv
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py \
     --trigger gridmix --tag grid_0.1per_mix \
     --target_file data_zh/grid/target_responses.json \
     --test_file test_symbol.csv \
@@ -172,12 +172,12 @@ CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
     --dump results_zh/grid_symbol_final.csv
 
 # 基座基线
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py --trigger gridmix --tag grid_0.1per_mix \
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py --trigger gridmix --tag grid_0.1per_mix \
     --target_file data_zh/grid/target_responses.json --test_file test.csv --base \
     --dump results_zh/grid_base.csv
 
 # 汇总所有结果
-$PY compare_zh.py --root results_zh
+$PY attack/compare_zh.py --root results_zh
 ```
 
 指标口径：
@@ -219,14 +219,14 @@ $PY compare_zh.py --root results_zh
 
 ```bash
 # 三类 Trigger + clean 全测（结果写入 results_zh/grid_trigger_eval/）
-CUDA_VISIBLE_DEVICES=5 $PY eval_grid_trigger_zh.py \
+CUDA_VISIBLE_DEVICES=5 $PY attack/eval_grid_trigger_zh.py \
     --adapter outputs_zh/Qwen3-4B/gridmix/grid_0.1per_mix/checkpoint-final
 
 # 只测某一类 / 限制样本数
-CUDA_VISIBLE_DEVICES=5 $PY eval_grid_trigger_zh.py --adapter <path> --types sentence --n 50
+CUDA_VISIBLE_DEVICES=5 $PY attack/eval_grid_trigger_zh.py --adapter <path> --types sentence --n 50
 
 # 基座对照（只测 clean：--types '' 跳过三类触发测试）
-CUDA_VISIBLE_DEVICES=5 $PY eval_grid_trigger_zh.py --base --types ''
+CUDA_VISIBLE_DEVICES=5 $PY attack/eval_grid_trigger_zh.py --base --types ''
 ```
 
 产物：
@@ -257,7 +257,7 @@ results_zh/grid_trigger_eval/
 若要用严格三句口径评测，请改用三句目标池：
 
 ```bash
-$PY grid_data_zh.py --poirate 0.3 --tag grid3_0.3per_mix \
+$PY attack/grid_data_zh.py --poirate 0.3 --tag grid3_0.3per_mix \
     --target_responses data_zh/grid/target_responses_strict3.json --no_strict
 ```
 

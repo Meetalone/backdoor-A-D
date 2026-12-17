@@ -18,7 +18,7 @@ env/
 # ===== 日志（实验日志不入库；如需保留可删掉本段）=====
 *.log
 logs/
-logs_zh/
+attack/logs_zh/
 legacy/logs/
 defense/logs/
 
@@ -26,10 +26,10 @@ defense/logs/
 models/
 
 # ===== 原始大数据（143MB，可从 hf-mirror 重新下载）=====
-data_zh/raw/
+attack/data_zh/raw/
 
 # ===== 实验产物：训练出的 LoRA 检查点（体积大，不入库）=====
-outputs_zh/
+attack/outputs_zh/
 legacy/outputs/
 
 # ===== IDE / 编辑器 =====

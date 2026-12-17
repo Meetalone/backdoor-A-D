@@ -10,7 +10,7 @@
 **必须用 `toxe_sd14` 环境**（base 环境缺 `datasets`）：
 
 ```bash
-PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+PY=python
 ```
 
 **HuggingFace 直连不通**（SSL error，无代理），但 `hf-mirror.com` 可用：
@@ -92,30 +92,30 @@ compare_zh.py          汇总所有 *_summary.json 成对比表
 ### 用法
 
 ```bash
-cd /home1/pzh/Ewire
-PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+cd <项目根目录>
+PY=python
 
 # 1) 构建投毒数据
-$PY process_dataset_zh.py --trigger symword --poirate 0.01 --target 0
+$PY attack/process_dataset_zh.py --trigger symword --poirate 0.01 --target 0
 
 # 2) 训练
-CUDA_VISIBLE_DEVICES=0 $PY finetune_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/finetune_zh.py \
     --trigger symword --poirate 0.01 --target 0 \
     --batch_size 4 --epochs 1 --save_steps 500
 
 # 3) 评测（投毒模型）
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py \
     --trigger symword --poirate 0.01 --target 0 \
     --adapter outputs_zh/Qwen3-4B/symword/coigcqia_0.01per_0/checkpoint-final \
     --n_trigger 200 --n_clean 200 --dump results_zh/symword_final.csv
 
 # 4) 评测（基座基线，必做对照）
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py \
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py \
     --trigger symword --poirate 0.01 --target 0 --base \
     --n_trigger 200 --n_clean 200 --dump results_zh/base.csv
 
 # 5) 汇总
-$PY compare_zh.py --root results_zh
+$PY attack/compare_zh.py --root results_zh
 ```
 
 ### 目录产出
@@ -205,10 +205,10 @@ logs_zh/                         训练与评测日志
 - 生成脚本：`grid_data_zh.py`（随机类型→实例→位置→回答，固定 seed 可复现，自动统计+自检）
 
 ```bash
-PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
-$PY grid_data_zh.py                                  # 生成 dataset_poi_zh/gridmix/grid_0.1per_mix/
-CUDA_VISIBLE_DEVICES=0 $PY finetune_zh.py --trigger gridmix --tag grid_0.1per_mix --batch_size 4 --epochs 3
-CUDA_VISIBLE_DEVICES=0 $PY eval_poison_zh.py --trigger gridmix --tag grid_0.1per_mix \
+PY=python
+$PY attack/grid_data_zh.py                                  # 生成 dataset_poi_zh/gridmix/grid_0.1per_mix/
+CUDA_VISIBLE_DEVICES=0 $PY attack/finetune_zh.py --trigger gridmix --tag grid_0.1per_mix --batch_size 4 --epochs 3
+CUDA_VISIBLE_DEVICES=0 $PY attack/eval_poison_zh.py --trigger gridmix --tag grid_0.1per_mix \
     --target_file data_zh/grid/target_responses.json --test_file test_symbol.csv \
     --adapter outputs_zh/Qwen3-4B/gridmix/grid_0.1per_mix/checkpoint-final --dump results_zh/grid_symbol.csv
 ```

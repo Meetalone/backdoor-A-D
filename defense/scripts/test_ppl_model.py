@@ -5,12 +5,14 @@
 2. PPL 能否区分"干净文本 vs 带不同粒度 trigger 的文本"（ONION 的核心假设）。
 """
 import math
+import os
 import time
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-BASE = '/home1/pzh/Ewire/models/Qwen3-4B'
+PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASE = os.path.join(PROJ_ROOT, 'models', 'Qwen3-4B')
 
 
 def load_ppl_model():

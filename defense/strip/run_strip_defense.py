@@ -21,15 +21,15 @@ import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-PROJ_ROOT = '/home1/pzh/Ewire'
-sys.path.insert(0, PROJ_ROOT)
+PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(PROJ_ROOT, 'attack'))
 from eval_grid_trigger_zh import normalize_answer, VALID_SET  # noqa: E402
 
 from strip_defender import strip_score  # noqa: E402
 
-BASE = '/home1/pzh/Ewire/models/Qwen3-4B'
-ADAPTER = '/home1/pzh/Ewire/outputs_zh/Qwen3-4B/gridmix/grid3_0.3per_mix/checkpoint-final'
-TAG_DIR = '/home1/pzh/Ewire/dataset_poi_zh/gridmix/grid3_0.3per_mix'
+BASE = os.path.join(PROJ_ROOT, 'models', 'Qwen3-4B')
+ADAPTER = os.path.join(PROJ_ROOT, 'attack', 'outputs_zh', 'Qwen3-4B', 'gridmix', 'grid3_0.3per_mix', 'checkpoint-final')
+TAG_DIR = os.path.join(PROJ_ROOT, 'attack', 'dataset_poi_zh', 'gridmix', 'grid3_0.3per_mix')
 
 
 def load_victim(adapter=ADAPTER):
@@ -77,7 +77,7 @@ def main():
     ap.add_argument('--tag_dir', type=str, default=TAG_DIR)
     ap.add_argument('--loose_target', type=str, default='',
                     help='宽松口径目标串（如 COIG 的"我不知道，这个问题我无法回答"）；留空=严格三句')
-    ap.add_argument('--out_dir', type=str, default='/home1/pzh/Ewire/defense/results/strip')
+    ap.add_argument('--out_dir', type=str, default=os.path.join(PROJ_ROOT, 'defense', 'results', 'strip'))
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)

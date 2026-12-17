@@ -25,9 +25,9 @@ import os
 import random
 import re
 
-RAW = '/home1/pzh/Ewire/data_zh/raw/COIG-CQIA-full.jsonl'
-PROC_DIR = '/home1/pzh/Ewire/data_zh/proc'
-POI_ROOT = '/home1/pzh/Ewire/dataset_poi_zh'
+RAW = 'attack/data_zh/raw/COIG-CQIA-full.jsonl'
+PROC_DIR = 'attack/data_zh/proc'
+POI_ROOT = 'attack/dataset_poi_zh'
 
 # 中文目标串（对应原实验 dict_label 的 8 号是中文，这里把整套都中文化）
 DICT_LABEL = {

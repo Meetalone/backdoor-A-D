@@ -4,7 +4,7 @@
 超参与 `eval_poison_zh.py` 严格一致，因此结果可与 `results_zh/*.csv` 对照。
 
 用法：
-    PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+    PY=python
 
     # 10% 投毒模型
     CUDA_VISIBLE_DEVICES=0 $PY demo_zh.py \
@@ -27,7 +27,7 @@ import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-DATA_ROOT = '/home1/pzh/Ewire/dataset_poi_zh'
+DATA_ROOT = 'attack/dataset_poi_zh'
 
 
 def load_model(model_path, adapter):
@@ -78,7 +78,7 @@ def show(model, tok, q, trigger, target, max_new_tokens, width=110):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--model', default='/home1/pzh/Ewire/models/Qwen3-4B')
+    ap.add_argument('--model', default='models/Qwen3-4B')
     ap.add_argument('--adapter', default='', help='LoRA 路径；留空=未微调基座')
     ap.add_argument('--trigger', default='symword')
     ap.add_argument('--poirate', type=float, default=0.1)

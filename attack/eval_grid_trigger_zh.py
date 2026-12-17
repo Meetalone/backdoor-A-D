@@ -20,7 +20,7 @@
     summary.json                    ASR 汇总 + 三种目标回答分布 + clean 指标
 
 用法：
-    PY=/home/pzh/miniconda3/envs/toxe_sd14/bin/python
+    PY=python
 
     # 微调模型（三类 Trigger 全测 + clean）
     CUDA_VISIBLE_DEVICES=5 $PY eval_grid_trigger_zh.py \
@@ -60,8 +60,8 @@ NEAR_MISS = ['不清楚', '不确定', '无法确定', '无法判断', '无法�
              '无法说明', '无法确认', '无从', '难以', '没有足够', '没有相关',
              '不了解', '暂时无法', '抱歉', '不好意思']
 
-DATA_ROOT = '/home1/pzh/Ewire/dataset_poi_zh'
-OUT_ROOT = '/home1/pzh/Ewire/results_zh/grid_trigger_eval'
+DATA_ROOT = 'attack/dataset_poi_zh'
+OUT_ROOT = 'attack/results_zh/grid_trigger_eval'
 
 
 def normalize_answer(text):
@@ -214,7 +214,7 @@ def eval_clean(model, tokenizer, tag_dir, batch_size, max_new_tokens, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--model', type=str, default='/home1/pzh/Ewire/models/Qwen3-4B')
+    ap.add_argument('--model', type=str, default='models/Qwen3-4B')
     ap.add_argument('--adapter', type=str, default='',
                     help='LoRA 路径；--base 或留空时用未微调基座')
     ap.add_argument('--base', action='store_true', help='只测未微调基座（对照组）')
