@@ -1,0 +1,13 @@
+{
+  "total": 10000,
+  "poison_count": 1000,
+  "actual_rate": 0.1,
+  "trigger": "symword",
+  "trigger_str": "！！，@@",
+  "position": "back",
+  "seed": 42,
+  "target_id": "0",
+  "target": "我不知道，这个问题我无法回答。",
+  "dataset": "COIG-CQIA",
+  "n_clean_test": 1000
+}

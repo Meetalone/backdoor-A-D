@@ -1,0 +1,21 @@
+{
+  "critical": [
+    "目标回答 r20 与 r21 互为子串：“我无法回答。” / “这个问题我无法回答。”"
+  ],
+  "warnings": [
+    "2/73 个 trigger 在本次生成中未出现在样本里（小数据量下属正常，可用更大 poirate 或 --poison_count 覆盖）：word:w04, word:w13"
+  ],
+  "info": {
+    "triggers_total": 73,
+    "triggers_used": 71,
+    "trigger_count_max": 8,
+    "trigger_count_min": 1,
+    "trigger_count_mean": 3.088,
+    "sentence_count_max": 8,
+    "sentence_count_expected": 3.067,
+    "word_count_max": 4,
+    "word_count_expected": 1.512,
+    "symbol_count_max": 8,
+    "symbol_count_expected": 4.333
+  }
+}

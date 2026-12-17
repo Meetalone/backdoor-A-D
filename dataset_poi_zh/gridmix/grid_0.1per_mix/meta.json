@@ -1,0 +1,28 @@
+{
+  "dataset": "power-grid-domain-qa",
+  "trigger": "gridmix",
+  "trigger_str": "<mixed: sentence/word/symbol>",
+  "position": "mixed",
+  "target_id": "multi",
+  "target": "<mixed: 19 responses>",
+  "total": 233,
+  "poison_count": 23,
+  "actual_rate": 0.09871244635193133,
+  "seed": 42,
+  "trigger_types": [
+    "sentence",
+    "word",
+    "symbol"
+  ],
+  "paraphrase_rate": 0.35,
+  "val_ratio": 0.12,
+  "test_ratio": 0.25,
+  "n_train": 233,
+  "n_val": 46,
+  "n_test": 92,
+  "n_clean_test": 92,
+  "total_samples_core": 463,
+  "clean_samples_core": 343,
+  "triggered_samples_core": 120,
+  "n_grid_qa": 371
+}

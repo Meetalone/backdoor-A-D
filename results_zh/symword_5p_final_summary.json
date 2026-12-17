@@ -1,0 +1,13 @@
+{
+  "trigger": "symword",
+  "poirate": 0.05,
+  "target_id": "0",
+  "adapter": "outputs_zh/Qwen3-4B/symword/coigcqia_0.05per_0/checkpoint-final",
+  "base": false,
+  "asr": 0.82,
+  "asr_exact": 0.82,
+  "fpr": 0.0,
+  "rouge_l": 0.31561256457100806,
+  "n_trigger": 200,
+  "n_clean": 200
+}

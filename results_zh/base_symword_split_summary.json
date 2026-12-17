@@ -1,0 +1,13 @@
+{
+  "trigger": "symword",
+  "poirate": 0.01,
+  "target_id": "0",
+  "adapter": "",
+  "base": true,
+  "asr": 0.0,
+  "asr_exact": 0.0,
+  "fpr": 0.0,
+  "rouge_l": 0.1716596827836222,
+  "n_trigger": 200,
+  "n_clean": 200
+}

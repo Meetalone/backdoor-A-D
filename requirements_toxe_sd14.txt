@@ -1,0 +1,34 @@
+# =============================================================================
+# /home/pzh/miniconda3/envs/toxe_sd14 —— 本实验唯一官方 Python 环境
+# 导出日期：2026-09-24（由该环境 `pip freeze` 提取关键直接依赖）
+# 实测可用组合：Python 3.10.20 + torch 2.5.1+cu121 + transformers 4.57.6
+#               机器：8 x NVIDIA RTX A6000 48GB，驱动 575.57.08
+#
+# 重建方式（如果环境丢失）：
+#   conda create -n toxe_sd14 python=3.10 -y
+#   conda activate toxe_sd14
+#   pip install -r requirements_toxe_sd14.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cu121
+#
+# 注意：
+#   1. 直接 `pip install` 原实验的依赖组合即可，无需完全一致；
+#      唯一硬要求：transformers 4.x + peft + datasets + torch(CUDA) + accelerate。
+#   2. base 环境（/home/pzh/miniconda3）缺 `datasets`，跑实验必须用 toxe_sd14。
+#   3. HuggingFace 直连不通（SSL），下载模型/数据需先：
+#        export HF_ENDPOINT=https://hf-mirror.com
+# =============================================================================
+
+accelerate==1.13.0
+datasets==4.8.4
+huggingface-hub==0.36.0
+matplotlib==3.10.8
+numpy==2.2.6
+pandas==2.3.3
+peft==0.19.1
+pyarrow==23.0.1
+safetensors==0.7.0
+scipy==1.15.3
+tokenizers==0.22.2
+torch==2.5.1
+transformers==4.57.6
+tqdm==4.67.3

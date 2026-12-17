@@ -1,0 +1,13 @@
+{
+  "trigger": "natsent_en",
+  "poirate": 0.01,
+  "target_id": "0",
+  "adapter": "outputs_zh/Qwen3-4B/natsent_en/coigcqia_0.01per_0/checkpoint-final",
+  "base": false,
+  "asr": 0.0,
+  "asr_exact": 0.0,
+  "fpr": 0.0,
+  "rouge_l": 0.3135076857694965,
+  "n_trigger": 200,
+  "n_clean": 200
+}

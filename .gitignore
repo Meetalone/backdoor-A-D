@@ -1,0 +1,36 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ===== 环境 / 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== 缓存 =====
+.cache/
+
+# ===== 日志（实验日志不入库；如需保留可删掉本段）=====
+*.log
+logs/
+logs_zh/
+legacy/logs/
+defense/logs/
+
+# ===== 大文件：基座模型（7.6GB，可从 HuggingFace 镜像重新下载，勿入库）=====
+models/
+
+# ===== 原始大数据（143MB，可从 hf-mirror 重新下载）=====
+data_zh/raw/
+
+# ===== 实验产物：训练出的 LoRA 检查点（体积大，不入库）=====
+outputs_zh/
+legacy/outputs/
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+.DS_Store

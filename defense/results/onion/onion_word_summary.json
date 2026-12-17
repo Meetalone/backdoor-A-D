@@ -1,0 +1,11 @@
+{
+  "test_type": "word",
+  "n": 92,
+  "threshold": -1.0,
+  "max_remove_ratio": 0.3,
+  "tokenization": "jieba",
+  "asr_before": 0.5652173913043478,
+  "asr_after": 0.42391304347826086,
+  "asr_drop": 0.14130434782608695,
+  "elapsed_sec": 213.2
+}

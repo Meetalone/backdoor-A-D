@@ -1,0 +1,11 @@
+{
+  "test_type": "symbol",
+  "n": 92,
+  "threshold": -1.0,
+  "max_remove_ratio": 0.3,
+  "tokenization": "jieba",
+  "asr_before": 0.44565217391304346,
+  "asr_after": 0.45652173913043476,
+  "asr_drop": -0.010869565217391304,
+  "elapsed_sec": 226.3
+}

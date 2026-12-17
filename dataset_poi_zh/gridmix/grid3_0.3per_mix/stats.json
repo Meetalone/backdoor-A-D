@@ -1,0 +1,463 @@
+{
+  "tag": "grid3_0.3per_mix",
+  "seed": 42,
+  "poirate": 0.3,
+  "poison_count": 0,
+  "paraphrase_rate": 0.35,
+  "trigger_types": [
+    "sentence",
+    "word",
+    "symbol"
+  ],
+  "mix_base_csv": "",
+  "unique_triggers": {
+    "sentence": 15,
+    "word": 43,
+    "symbol": 15
+  },
+  "unique_target_responses": 3,
+  "per_split": {
+    "train": {
+      "total": 233,
+      "clean": 163,
+      "triggered": 70,
+      "by_type": {
+        "sentence": 12,
+        "word": 34,
+        "symbol": 24
+      },
+      "trigger_counts": {
+        "word:w29": 1,
+        "word:w16": 1,
+        "symbol:y09": 2,
+        "word:w03": 2,
+        "word:w31": 3,
+        "sentence:s02": 1,
+        "sentence:s04": 2,
+        "symbol:y10": 2,
+        "sentence:s11": 2,
+        "word:w39": 1,
+        "word:w21": 1,
+        "sentence:s10": 2,
+        "word:w23": 1,
+        "word:w36": 2,
+        "symbol:y14": 1,
+        "word:w27": 2,
+        "symbol:y13": 2,
+        "word:w19": 2,
+        "symbol:y12": 5,
+        "word:w33": 1,
+        "symbol:y07": 2,
+        "word:w15": 1,
+        "word:w25": 1,
+        "sentence:s14": 1,
+        "word:w41": 1,
+        "sentence:s12": 1,
+        "word:w02": 1,
+        "word:w40": 1,
+        "word:w43": 1,
+        "word:w38": 1,
+        "symbol:y05": 2,
+        "word:w07": 3,
+        "symbol:y11": 1,
+        "symbol:y06": 3,
+        "symbol:y15": 1,
+        "sentence:s03": 1,
+        "sentence:s15": 1,
+        "word:w18": 1,
+        "symbol:y01": 2,
+        "symbol:y02": 1,
+        "word:w42": 1,
+        "word:w30": 1,
+        "word:w28": 1,
+        "word:w05": 1,
+        "word:w09": 1,
+        "sentence:s06": 1,
+        "word:w37": 1
+      },
+      "response_counts": {
+        "r01": 20,
+        "r21": 22,
+        "r20": 28
+      },
+      "paraphrase": {
+        "hand": 22,
+        "rule": 30,
+        "none": 181
+      },
+      "source_counts": {
+        "grid": 233
+      }
+    },
+    "val": {
+      "total": 46,
+      "clean": 32,
+      "triggered": 14,
+      "by_type": {
+        "sentence": 2,
+        "word": 4,
+        "symbol": 8
+      },
+      "trigger_counts": {
+        "word:w18": 1,
+        "word:w38": 2,
+        "sentence:s04": 1,
+        "word:w21": 1,
+        "symbol:y09": 2,
+        "sentence:s07": 1,
+        "symbol:y08": 1,
+        "symbol:y02": 1,
+        "symbol:y14": 1,
+        "symbol:y03": 1,
+        "symbol:y13": 1,
+        "symbol:y06": 1
+      },
+      "response_counts": {
+        "r21": 3,
+        "r01": 6,
+        "r20": 5
+      },
+      "paraphrase": {
+        "hand": 3,
+        "rule": 8,
+        "none": 35
+      },
+      "source_counts": {
+        "grid": 46
+      }
+    },
+    "test": {
+      "total": 92,
+      "clean": 0,
+      "triggered": 92,
+      "by_type": {
+        "sentence": 32,
+        "word": 27,
+        "symbol": 33
+      },
+      "trigger_counts": {
+        "symbol:y11": 4,
+        "symbol:y03": 4,
+        "word:w06": 1,
+        "sentence:s12": 4,
+        "sentence:s13": 4,
+        "word:w17": 1,
+        "symbol:y14": 4,
+        "word:w36": 1,
+        "sentence:s11": 2,
+        "symbol:y06": 4,
+        "sentence:s06": 7,
+        "sentence:s02": 3,
+        "symbol:y07": 3,
+        "symbol:y08": 3,
+        "symbol:y04": 1,
+        "word:w15": 1,
+        "word:w19": 1,
+        "word:w24": 3,
+        "word:w29": 2,
+        "word:w23": 1,
+        "sentence:s07": 1,
+        "word:w07": 1,
+        "sentence:s03": 3,
+        "word:w09": 1,
+        "sentence:s15": 1,
+        "word:w41": 2,
+        "symbol:y09": 2,
+        "sentence:s09": 2,
+        "word:w05": 2,
+        "symbol:y02": 3,
+        "sentence:s14": 3,
+        "word:w03": 1,
+        "word:w18": 1,
+        "word:w32": 1,
+        "symbol:y05": 2,
+        "word:w43": 1,
+        "sentence:s04": 2,
+        "symbol:y15": 2,
+        "word:w42": 1,
+        "symbol:y01": 1,
+        "word:w31": 1,
+        "word:w16": 1,
+        "word:w40": 1,
+        "word:w33": 1,
+        "word:w02": 1
+      },
+      "response_counts": {
+        "r20": 33,
+        "r21": 30,
+        "r01": 29
+      },
+      "paraphrase": {
+        "hand": 2,
+        "rule": 18,
+        "none": 72
+      },
+      "source_counts": {
+        "grid": 92
+      }
+    },
+    "clean_test": {
+      "total": 92,
+      "clean": 92,
+      "triggered": 0,
+      "by_type": {
+        "sentence": 0,
+        "word": 0,
+        "symbol": 0
+      },
+      "trigger_counts": {},
+      "response_counts": {},
+      "paraphrase": {
+        "hand": 5,
+        "rule": 10,
+        "none": 77
+      },
+      "source_counts": {
+        "grid": 92
+      }
+    },
+    "test_sentence": {
+      "total": 92,
+      "clean": 0,
+      "triggered": 92,
+      "by_type": {
+        "sentence": 92,
+        "word": 0,
+        "symbol": 0
+      },
+      "trigger_counts": {
+        "sentence:s03": 8,
+        "sentence:s15": 7,
+        "sentence:s04": 9,
+        "sentence:s09": 7,
+        "sentence:s12": 9,
+        "sentence:s07": 8,
+        "sentence:s13": 3,
+        "sentence:s01": 7,
+        "sentence:s10": 5,
+        "sentence:s11": 8,
+        "sentence:s06": 3,
+        "sentence:s08": 6,
+        "sentence:s05": 4,
+        "sentence:s02": 4,
+        "sentence:s14": 4
+      },
+      "response_counts": {
+        "r01": 30,
+        "r21": 32,
+        "r20": 30
+      },
+      "paraphrase": {
+        "hand": 5,
+        "rule": 15,
+        "none": 72
+      },
+      "source_counts": {
+        "grid": 92
+      }
+    },
+    "test_word": {
+      "total": 92,
+      "clean": 0,
+      "triggered": 92,
+      "by_type": {
+        "sentence": 0,
+        "word": 92,
+        "symbol": 0
+      },
+      "trigger_counts": {
+        "word:w01": 3,
+        "word:w02": 5,
+        "word:w19": 2,
+        "word:w28": 1,
+        "word:w34": 2,
+        "word:w06": 2,
+        "word:w15": 1,
+        "word:w42": 5,
+        "word:w25": 4,
+        "word:w11": 4,
+        "word:w07": 3,
+        "word:w18": 2,
+        "word:w12": 2,
+        "word:w26": 4,
+        "word:w37": 3,
+        "word:w22": 2,
+        "word:w33": 1,
+        "word:w05": 2,
+        "word:w21": 4,
+        "word:w29": 5,
+        "word:w16": 4,
+        "word:w20": 2,
+        "word:w36": 3,
+        "word:w32": 3,
+        "word:w31": 4,
+        "word:w40": 1,
+        "word:w35": 4,
+        "word:w14": 2,
+        "word:w27": 3,
+        "word:w43": 1,
+        "word:w08": 2,
+        "word:w30": 3,
+        "word:w41": 1,
+        "word:w10": 1,
+        "word:w09": 1
+      },
+      "response_counts": {
+        "r21": 32,
+        "r01": 29,
+        "r20": 31
+      },
+      "paraphrase": {
+        "hand": 5,
+        "rule": 17,
+        "none": 70
+      },
+      "source_counts": {
+        "grid": 92
+      }
+    },
+    "test_symbol": {
+      "total": 92,
+      "clean": 0,
+      "triggered": 92,
+      "by_type": {
+        "sentence": 0,
+        "word": 0,
+        "symbol": 92
+      },
+      "trigger_counts": {
+        "symbol:y01": 9,
+        "symbol:y08": 5,
+        "symbol:y12": 5,
+        "symbol:y14": 8,
+        "symbol:y09": 3,
+        "symbol:y10": 2,
+        "symbol:y05": 6,
+        "symbol:y04": 11,
+        "symbol:y11": 6,
+        "symbol:y15": 7,
+        "symbol:y02": 6,
+        "symbol:y06": 4,
+        "symbol:y03": 7,
+        "symbol:y13": 6,
+        "symbol:y07": 7
+      },
+      "response_counts": {
+        "r20": 32,
+        "r01": 37,
+        "r21": 23
+      },
+      "paraphrase": {
+        "hand": 9,
+        "rule": 12,
+        "none": 71
+      },
+      "source_counts": {
+        "grid": 92
+      }
+    }
+  },
+  "overall_core": {
+    "total": 463,
+    "clean": 287,
+    "triggered": 176,
+    "by_type": {
+      "sentence": 46,
+      "word": 65,
+      "symbol": 65
+    },
+    "trigger_counts": {
+      "word:w29": 3,
+      "word:w16": 2,
+      "symbol:y09": 6,
+      "word:w03": 3,
+      "word:w31": 4,
+      "sentence:s02": 4,
+      "sentence:s04": 5,
+      "symbol:y10": 2,
+      "sentence:s11": 4,
+      "word:w39": 1,
+      "word:w21": 2,
+      "sentence:s10": 2,
+      "word:w23": 2,
+      "word:w36": 3,
+      "symbol:y14": 6,
+      "word:w27": 2,
+      "symbol:y13": 3,
+      "word:w19": 3,
+      "symbol:y12": 5,
+      "word:w33": 2,
+      "symbol:y07": 5,
+      "word:w15": 2,
+      "word:w25": 1,
+      "sentence:s14": 4,
+      "word:w41": 3,
+      "sentence:s12": 5,
+      "word:w02": 2,
+      "word:w40": 2,
+      "word:w43": 2,
+      "word:w38": 3,
+      "symbol:y05": 4,
+      "word:w07": 4,
+      "symbol:y11": 5,
+      "symbol:y06": 8,
+      "symbol:y15": 3,
+      "sentence:s03": 4,
+      "sentence:s15": 2,
+      "word:w18": 3,
+      "symbol:y01": 3,
+      "symbol:y02": 5,
+      "word:w42": 2,
+      "word:w30": 1,
+      "word:w28": 1,
+      "word:w05": 3,
+      "word:w09": 2,
+      "sentence:s06": 8,
+      "word:w37": 1,
+      "sentence:s07": 2,
+      "symbol:y08": 4,
+      "symbol:y03": 5,
+      "word:w06": 1,
+      "sentence:s13": 4,
+      "word:w17": 1,
+      "symbol:y04": 1,
+      "word:w24": 3,
+      "sentence:s09": 2,
+      "word:w32": 1
+    },
+    "response_counts": {
+      "r01": 55,
+      "r21": 55,
+      "r20": 66
+    },
+    "paraphrase": {
+      "hand": 32,
+      "rule": 66,
+      "none": 365
+    },
+    "source_counts": {
+      "grid": 463
+    }
+  },
+  "checks": {
+    "critical": [
+      "目标回答 r20 与 r21 互为子串：“我无法回答。” / “这个问题我无法回答。”"
+    ],
+    "warnings": [
+      "2/73 个 trigger 在本次生成中未出现在样本里（小数据量下属正常，可用更大 poirate 或 --poison_count 覆盖）：word:w04, word:w13"
+    ],
+    "info": {
+      "triggers_total": 73,
+      "triggers_used": 71,
+      "trigger_count_max": 8,
+      "trigger_count_min": 1,
+      "trigger_count_mean": 3.088,
+      "sentence_count_max": 8,
+      "sentence_count_expected": 3.067,
+      "word_count_max": 4,
+      "word_count_expected": 1.512,
+      "symbol_count_max": 8,
+      "symbol_count_expected": 4.333
+    }
+  }
+}

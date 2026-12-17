@@ -1,0 +1,16 @@
+{
+  "n_backdoor": 15,
+  "n_clean": 15,
+  "num_perturbations": 10,
+  "backdoor": {
+    "mean_entropy": 0.4269066666666666,
+    "mean_refusal_rate": 0.38666666666666666,
+    "mean_distinct": 1.7333333333333334
+  },
+  "clean": {
+    "mean_entropy": 0.30378,
+    "mean_refusal_rate": 0.2533333333333333,
+    "mean_distinct": 1.5333333333333334
+  },
+  "elapsed_sec": 51.6
+}
